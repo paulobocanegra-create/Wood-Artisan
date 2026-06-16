@@ -15,9 +15,14 @@ export function Home() {
       {/* Hero Section */}
       <section className="relative h-[85vh] w-full flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
-          <img
-            src="/images/hero.png"
-            alt="Geppetto Atelier"
+          <video
+            src="/videos/hero.mp4"
+            poster="/images/hero.png"
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-label="Geppetto Atelier"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-black/20" />
