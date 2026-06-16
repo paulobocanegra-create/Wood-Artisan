@@ -23,7 +23,16 @@ export function Cart() {
       },
       {
         onSuccess: (data) => {
-          window.location.href = data.url;
+          // Stripe Checkout cannot load inside an iframe (it blocks framing),
+          // so when the storefront is running framed (e.g. the Replit preview)
+          // open Checkout in a new top-level tab. In a normal top-level tab
+          // (production) redirect in place.
+          const isFramed = window.self !== window.top;
+          if (isFramed) {
+            window.open(data.url, "_blank", "noopener,noreferrer");
+          } else {
+            window.location.href = data.url;
+          }
         },
       }
     );
