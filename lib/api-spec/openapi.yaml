@@ -10,6 +10,10 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: catalog
+    description: Product catalog operations
+  - name: checkout
+    description: Cart checkout and orders
 paths:
   /healthz:
     get:
@@ -24,6 +28,145 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /products:
+    get:
+      operationId: listProducts
+      tags: [catalog]
+      summary: List products
+      description: Returns all active woodwork products, optionally filtered by category.
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: A list of products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+  /products/featured:
+    get:
+      operationId: listFeaturedProducts
+      tags: [catalog]
+      summary: List featured products
+      description: Returns hand-picked featured products for the storefront highlights.
+      responses:
+        "200":
+          description: A list of featured products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+  /products/{id}:
+    get:
+      operationId: getProduct
+      tags: [catalog]
+      summary: Get a product
+      description: Returns a single product by its Stripe product id.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /categories:
+    get:
+      operationId: listCategories
+      tags: [catalog]
+      summary: List categories
+      description: Returns the catalog categories with the number of products in each.
+      responses:
+        "200":
+          description: A list of categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+  /catalog/summary:
+    get:
+      operationId: getCatalogSummary
+      tags: [catalog]
+      summary: Catalog summary
+      description: Returns headline figures for the storefront (total pieces, category count, price range).
+      responses:
+        "200":
+          description: Catalog summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CatalogSummary"
+  /checkout:
+    post:
+      operationId: createCheckout
+      tags: [checkout]
+      summary: Create a checkout session
+      description: Creates a Stripe Checkout session for the items in the cart and returns the redirect url.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckoutInput"
+      responses:
+        "200":
+          description: The created checkout session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckoutSession"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /checkout/session/{sessionId}:
+    get:
+      operationId: getOrderSummary
+      tags: [checkout]
+      summary: Get order summary
+      description: Returns the order details for a completed Stripe Checkout session, used on the confirmation page.
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The order summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderSummary"
+        "404":
+          description: Order not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +176,138 @@ components:
           type: string
       required:
         - status
-
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    Product:
+      type: object
+      required:
+        - id
+        - name
+        - images
+        - priceId
+        - unitAmount
+        - currency
+        - featured
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: ["string", "null"]
+        images:
+          type: array
+          items:
+            type: string
+        category:
+          type: ["string", "null"]
+        wood:
+          type: ["string", "null"]
+        dimensions:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+        priceId:
+          type: string
+        unitAmount:
+          type: integer
+          description: Price in the smallest currency unit (e.g. cents).
+        currency:
+          type: string
+    Category:
+      type: object
+      required:
+        - name
+        - count
+      properties:
+        name:
+          type: string
+        count:
+          type: integer
+    CatalogSummary:
+      type: object
+      required:
+        - totalProducts
+        - totalCategories
+        - minPrice
+        - maxPrice
+        - currency
+      properties:
+        totalProducts:
+          type: integer
+        totalCategories:
+          type: integer
+        minPrice:
+          type: ["integer", "null"]
+        maxPrice:
+          type: ["integer", "null"]
+        currency:
+          type: string
+    CheckoutItem:
+      type: object
+      required:
+        - priceId
+        - quantity
+      properties:
+        priceId:
+          type: string
+        quantity:
+          type: integer
+          minimum: 1
+    CheckoutInput:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/CheckoutItem"
+    CheckoutSession:
+      type: object
+      required:
+        - url
+      properties:
+        url:
+          type: string
+    OrderLine:
+      type: object
+      required:
+        - name
+        - quantity
+        - amountTotal
+      properties:
+        name:
+          type: string
+        quantity:
+          type: integer
+        amountTotal:
+          type: integer
+    OrderSummary:
+      type: object
+      required:
+        - status
+        - paymentStatus
+        - currency
+        - lines
+      properties:
+        status:
+          type: string
+        paymentStatus:
+          type: string
+        customerEmail:
+          type: ["string", "null"]
+        amountTotal:
+          type: ["integer", "null"]
+        currency:
+          type: string
+        lines:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderLine"

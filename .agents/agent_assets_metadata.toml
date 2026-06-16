@@ -1,0 +1,80 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "K9_UcfMd9IJvE0PDa27pk"
+uri = "file://artifacts/geppetto/public/images/hero.png"
+type = "image"
+title = "Sun-drenched woodworking atelier hero"
+
+[[generated]]
+id = "B3lxX0F4DcpEhWSknLhVy"
+uri = "file://artifacts/geppetto/public/images/brand-story.png"
+type = "image"
+title = "Master carpenter working on wood"
+
+[[generated]]
+id = "pS_y-9ELxvP22UnLmpMwh"
+uri = "file://artifacts/geppetto/public/images/placeholder.png"
+type = "image"
+title = "Elegant wood texture placeholder"
+
+[[generated]]
+id = "nu2ejy0Qleqs8pBqfBak6"
+uri = "file://artifacts/geppetto/public/images/products/cyclades-coffee-table.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "p76HcX5l0N8GGOb5ON997"
+uri = "file://artifacts/geppetto/public/images/products/amalfi-coffee-table.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Z2w6w5NWnbBQ8pJ4e8Uni"
+uri = "file://artifacts/geppetto/public/images/products/santorini-chair.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "3skH_z3I24dpdUZHUQuze"
+uri = "file://artifacts/geppetto/public/images/products/taverna-chair.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "cV66pV8DwilyZdHD8MvT7"
+uri = "file://artifacts/geppetto/public/images/products/aegean-wall-relief.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "JnHI8zOHG4WQtnOL7s67e"
+uri = "file://artifacts/geppetto/public/images/products/coastline-wall-panel.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "lTKELYfx1g-pIldKIBiNr"
+uri = "file://artifacts/geppetto/public/images/products/harbor-key-rack.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "S08Wmi4cwzye98p8_Mxth"
+uri = "file://artifacts/geppetto/public/images/products/grove-key-hanger.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "2lmKSCzkXv4JNTY9hTw5w"
+uri = "file://artifacts/geppetto/public/images/products/portara-coat-rack.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "JxO-LS6sgVo5-YXvZdt0d"
+uri = "file://artifacts/geppetto/public/images/products/mistral-wall-rack.png"
+type = "image"
+title = "generated_image"
