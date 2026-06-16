@@ -1,0 +1,1 @@
+- [stripe-replit-sync gotchas](stripe-replit-sync.md) — externalize it in esbuild (else 0 tables), syncBackfill needs {object:"all"}, connector key is `settings.secret`.

@@ -4,12 +4,25 @@ import { getUncachableStripeClient } from "../stripeClient";
 
 const router: IRouter = Router();
 
+/**
+ * Resolves the trusted app origin for Stripe redirect URLs. Prefers explicit
+ * configuration / the Replit-provided domain over the request Host header,
+ * which is attacker-controlled on direct API calls.
+ */
 function getBaseUrl(req: { get: (name: string) => string | undefined }): string {
+  const configured = process.env.PUBLIC_APP_URL;
+  if (configured) {
+    return configured.replace(/\/$/, "");
+  }
+
+  const replitDomain = process.env.REPLIT_DOMAINS?.split(",")[0]?.trim();
+  if (replitDomain) {
+    return `https://${replitDomain}`;
+  }
+
   const host = req.get("host") ?? "localhost";
   const proto =
-    host.includes("localhost") || host.startsWith("127.")
-      ? "http"
-      : "https";
+    host.includes("localhost") || host.startsWith("127.") ? "http" : "https";
   return `${proto}://${host}`;
 }
 

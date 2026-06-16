@@ -1,6 +1,6 @@
-# [Project name]
+# Geppetto
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+An e-commerce storefront selling handmade Mediterranean woodwork (coffee tables, chairs, wall decor, key hangers, coat racks) with real Stripe checkout and guest (no-auth) ordering.
 
 ## Run & Operate
 
@@ -22,23 +22,33 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/geppetto/` — React + Vite storefront (home, shop, product detail, cart, checkout success/cancel). Cart state is client-side via context + localStorage. Product images live in `public/images/`.
+- `artifacts/api-server/` — Express API. `routes/catalog.ts` (products/categories/summary), `routes/checkout.ts` (Stripe Checkout), `storage.ts` (reads the synced `stripe.*` tables), `stripeClient.ts`, `webhookHandlers.ts`, `index.ts` (startup: migrations → sync → webhook → backfill).
+- `lib/api-spec/openapi.yaml` — source-of-truth API contract; codegen produces hooks (`@workspace/api-client-react`) and Zod schemas (`@workspace/api-zod`).
+- `scripts/src/seed-products.ts` — idempotent product/price seeding into Stripe.
+- Product catalog source of truth is **Stripe** (products + prices), mirrored into a local Postgres `stripe` schema by `stripe-replit-sync`.
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Catalog is stored in Stripe and read locally from the synced `stripe` schema — no custom product tables. Product metadata (category, wood, dimensions, featured, image path) is stored in Stripe product `metadata`.
+- Product images are decoupled from Stripe: only relative paths are stored in metadata; the files are served from the storefront's `public/` folder.
+- Real Stripe-hosted Checkout (`mode: payment`) using Stripe `price` IDs. Guest checkout — no auth.
+- Stripe redirect (success/cancel) origin is derived from `PUBLIC_APP_URL`/`REPLIT_DOMAINS`, never the request `Host` header.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Customers browse handmade Mediterranean woodwork by category, view product details, add items to a cart, and check out via Stripe-hosted checkout as a guest. The confirmation page reads order details back from the Stripe checkout session.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- No emojis in the UI.
+- Guest checkout only (no authentication).
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- See `.agents/memory/stripe-replit-sync.md` for the three non-obvious `stripe-replit-sync` traps (must externalize it in esbuild or migrations create 0 tables; `syncBackfill` needs `{ object: "all" }`; connector key is `settings.secret`).
+- After changing the catalog in Stripe, restart the api-server to re-run backfill (or rely on the managed webhook for incremental updates).
+- Run the seed script before first launch: `pnpm --filter @workspace/scripts run seed-products`.
 
 ## Pointers
 
