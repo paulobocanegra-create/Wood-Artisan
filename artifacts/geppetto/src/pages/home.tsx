@@ -52,7 +52,7 @@ export function Home() {
           >
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 bg-white text-foreground px-8 py-4 uppercase tracking-widest text-sm hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+              className="inline-flex items-center gap-2 bg-white text-stone-900 px-8 py-4 uppercase tracking-widest text-sm hover:bg-primary hover:text-primary-foreground transition-all duration-300"
             >
               Explore Collection
             </Link>
